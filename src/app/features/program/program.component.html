@@ -1,0 +1,33 @@
+<section id="program" class="program">
+  <div class="program__container">
+    <div class="program__header" appFadeIn>
+      <h2 class="program__title">Программа</h2>
+      <p class="program__subtitle">Расписание мероприятия на весь день</p>
+    </div>
+
+    <div class="program__timeline">
+      @for (slot of program(); track slot.id; let i = $index; let last = $last) {
+        <div class="program__slot" appFadeIn [appFadeInDelay]="i * 100">
+          <div class="program__time-col">
+            <span class="program__time">{{ slot.time }}</span>
+            @if (!last) {
+              <div class="program__line"></div>
+            }
+          </div>
+          <div class="program__content">
+            <h3 class="program__slot-title">{{ slot.title }}</h3>
+            @if (slot.speaker) {
+              <p class="program__speaker">{{ slot.speaker }}</p>
+            }
+            <p class="program__description">{{ slot.description }}</p>
+            <div class="program__tags">
+              @for (tag of slot.tags; track tag) {
+                <span class="program__tag">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

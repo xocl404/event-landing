@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.about {
+  @apply py-20 bg-gray-50;
+
+  &__container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  &__header {
+    @apply text-center mb-16;
+  }
+
+  &__title {
+    @apply text-3xl sm:text-4xl font-bold text-[var(--text-color)] mb-4;
+  }
+
+  &__subtitle {
+    @apply text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed;
+  }
+
+  &__stats {
+    @apply grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16;
+  }
+
+  &__stat {
+    @apply bg-white rounded-2xl p-6 text-center shadow-sm
+           hover:shadow-md transition-shadow duration-300;
+  }
+
+  &__stat-value {
+    @apply block text-3xl sm:text-4xl font-bold text-[var(--primary-color)] mb-1;
+  }
+
+  &__stat-label {
+    @apply text-sm text-gray-500 font-medium;
+  }
+
+  &__features {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-8;
+  }
+
+  &__feature {
+    @apply bg-white rounded-2xl p-8 text-center shadow-sm
+           hover:shadow-lg transition-all duration-300
+           hover:-translate-y-1;
+  }
+
+  &__feature-icon {
+    @apply w-14 h-14 mx-auto mb-5
+           bg-blue-50 text-[var(--primary-color)]
+           rounded-xl flex items-center justify-center;
+  }
+
+  &__feature-title {
+    @apply text-lg font-semibold text-[var(--text-color)] mb-3;
+  }
+
+  &__feature-text {
+    @apply text-sm text-gray-500 leading-relaxed;
+  }
+}

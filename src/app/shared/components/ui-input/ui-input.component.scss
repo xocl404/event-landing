@@ -1,0 +1,27 @@
+.input-wrapper {
+  @apply flex flex-col gap-1.5;
+}
+
+.input-label {
+  @apply text-sm font-medium text-[var(--text-color)];
+}
+
+.input-field {
+  @apply w-full px-4 py-3 rounded-lg border border-gray-300
+         bg-white text-[var(--text-color)]
+         placeholder:text-gray-400
+         transition-all duration-200
+         focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent;
+}
+
+.input-wrapper--error .input-field {
+  @apply border-red-500 focus:ring-red-500;
+}
+
+.input-wrapper--focused .input-label {
+  @apply text-[var(--primary-color)];
+}
+
+.input-error {
+  @apply text-xs text-red-500 mt-0.5;
+}

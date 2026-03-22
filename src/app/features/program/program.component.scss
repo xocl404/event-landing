@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.program {
+  @apply py-20 bg-gray-50;
+
+  &__container {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  &__header {
+    @apply text-center mb-16;
+  }
+
+  &__title {
+    @apply text-3xl sm:text-4xl font-bold text-[var(--text-color)] mb-4;
+  }
+
+  &__subtitle {
+    @apply text-lg text-gray-600;
+  }
+
+  &__timeline {
+    @apply flex flex-col;
+  }
+
+  &__slot {
+    @apply flex gap-6;
+  }
+
+  &__time-col {
+    @apply flex flex-col items-center shrink-0 w-32;
+  }
+
+  &__time {
+    @apply text-sm font-semibold text-[var(--primary-color)]
+           bg-blue-50 px-3 py-1.5 rounded-full whitespace-nowrap;
+  }
+
+  &__line {
+    @apply w-0.5 flex-1 bg-blue-100 my-2;
+  }
+
+  &__content {
+    @apply bg-white rounded-2xl p-6 shadow-sm mb-4 flex-1
+           hover:shadow-md transition-shadow duration-300;
+  }
+
+  &__slot-title {
+    @apply text-lg font-semibold text-[var(--text-color)] mb-1;
+  }
+
+  &__speaker {
+    @apply text-sm text-[var(--primary-color)] font-medium mb-2;
+  }
+
+  &__description {
+    @apply text-sm text-gray-500 mb-3 leading-relaxed;
+  }
+
+  &__tags {
+    @apply flex flex-wrap gap-2;
+  }
+
+  &__tag {
+    @apply text-xs px-2.5 py-1 rounded-full
+           bg-gray-100 text-gray-600 font-medium;
+  }
+}
+
+@media (max-width: 640px) {
+  .program {
+    &__time-col {
+      @apply w-auto;
+    }
+
+    &__time {
+      @apply text-xs px-2 py-1;
+    }
+  }
+}

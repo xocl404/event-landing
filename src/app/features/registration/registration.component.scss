@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.registration {
+  @apply py-20 bg-white;
+
+  &__container {
+    @apply max-w-xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  &__header {
+    @apply text-center mb-12;
+  }
+
+  &__title {
+    @apply text-3xl sm:text-4xl font-bold text-[var(--text-color)] mb-4;
+  }
+
+  &__subtitle {
+    @apply text-lg text-gray-600;
+  }
+
+  &__form-wrapper {
+    @apply bg-gray-50 rounded-2xl p-6 sm:p-8 shadow-sm;
+  }
+
+  &__form {
+    @apply flex flex-col gap-5;
+  }
+
+  &__error {
+    @apply bg-red-50 text-red-600 text-sm p-3 rounded-lg;
+  }
+}

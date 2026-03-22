@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.footer {
+  @apply bg-gray-900 text-gray-300 py-16;
+
+  &__container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  &__grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12;
+  }
+
+  &__brand {
+    @apply col-span-1 sm:col-span-2 lg:col-span-1;
+  }
+
+  &__logo {
+    @apply text-xl font-bold text-white mb-3;
+  }
+
+  &__description {
+    @apply text-sm text-gray-400 leading-relaxed;
+  }
+
+  &__heading {
+    @apply text-sm font-semibold text-white uppercase tracking-wider mb-4;
+  }
+
+  &__nav {
+    @apply flex flex-col gap-2;
+  }
+
+  &__link {
+    @apply text-sm text-gray-400 hover:text-white
+           transition-colors duration-200 cursor-pointer block;
+  }
+
+  &__contacts {
+    @apply flex flex-col gap-2;
+  }
+
+  &__social-links {
+    @apply flex flex-wrap gap-3;
+  }
+
+  &__social-link {
+    @apply text-sm px-3 py-1.5 rounded-full
+           bg-gray-800 text-gray-400
+           hover:bg-[var(--primary-color)] hover:text-white
+           transition-all duration-200;
+  }
+
+  &__bottom {
+    @apply border-t border-gray-800 pt-8
+           flex flex-col sm:flex-row items-center justify-between gap-4;
+  }
+
+  &__copy {
+    @apply text-sm text-gray-500;
+  }
+
+  &__scroll-top {
+    @apply text-sm text-gray-400 hover:text-white
+           transition-colors duration-200
+           bg-transparent border-none cursor-pointer;
+  }
+}

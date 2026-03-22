@@ -1,0 +1,73 @@
+<section id="registration" class="registration">
+  <div class="registration__container">
+    <div class="registration__header" appFadeIn>
+      <h2 class="registration__title">Регистрация</h2>
+      <p class="registration__subtitle">Заполните форму для участия в мероприятии</p>
+    </div>
+
+    <div class="registration__form-wrapper" appFadeIn [appFadeInDelay]="200">
+      @switch (formStatus()) {
+        @case ('success') {
+          <app-registration-success (reset)="resetForm()" />
+        }
+        @default {
+          <form
+            class="registration__form"
+            [formGroup]="form"
+            (ngSubmit)="onSubmit()"
+          >
+            <app-ui-input
+              label="Имя"
+              placeholder="Введите ваше имя"
+              inputId="name"
+              formControlName="name"
+              [hasError]="isFieldInvalid('name')"
+              [errorMessage]="getErrorMessage('name')"
+            />
+
+            <app-ui-input
+              label="Email"
+              type="email"
+              placeholder="example@email.com"
+              inputId="email"
+              formControlName="email"
+              [hasError]="isFieldInvalid('email')"
+              [errorMessage]="getErrorMessage('email')"
+            />
+
+            <app-ui-input
+              label="Телефон"
+              type="tel"
+              placeholder="+7 (000) 000-00-00"
+              inputId="phone"
+              formControlName="phone"
+              [hasError]="isFieldInvalid('phone')"
+              [errorMessage]="getErrorMessage('phone')"
+            />
+
+            @if (formStatus() === 'error') {
+              <div class="registration__error">
+                Произошла ошибка при отправке. Попробуйте ещё раз.
+              </div>
+            }
+
+            <app-ui-button
+              type="submit"
+              variant="primary"
+              size="lg"
+              [fullWidth]="true"
+              [loading]="formStatus() === 'loading'"
+              [disabled]="form.invalid && form.touched"
+            >
+              @if (formStatus() === 'loading') {
+                Отправка...
+              } @else {
+                Зарегистрироваться
+              }
+            </app-ui-button>
+          </form>
+        }
+      }
+    </div>
+  </div>
+</section>

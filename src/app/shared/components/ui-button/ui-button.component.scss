@@ -1,0 +1,51 @@
+.btn {
+  @apply inline-flex items-center justify-center gap-2
+         font-semibold rounded-lg transition-all duration-300
+         focus:outline-none focus:ring-2 focus:ring-offset-2
+         disabled:opacity-50 disabled:cursor-not-allowed
+         cursor-pointer;
+
+  &--primary {
+    @apply bg-[var(--primary-color)] text-white
+           hover:bg-[var(--secondary-color)]
+           focus:ring-[var(--primary-color)];
+  }
+
+  &--secondary {
+    @apply bg-[var(--accent-color)] text-white
+           hover:opacity-90
+           focus:ring-[var(--accent-color)];
+  }
+
+  &--outline {
+    @apply border-2 border-[var(--primary-color)] text-[var(--primary-color)]
+           bg-transparent
+           hover:bg-[var(--primary-color)] hover:text-white
+           focus:ring-[var(--primary-color)];
+  }
+
+  &--sm {
+    @apply px-4 py-2 text-sm;
+  }
+
+  &--md {
+    @apply px-6 py-3 text-base;
+  }
+
+  &--lg {
+    @apply px-8 py-4 text-lg;
+  }
+
+  &--full {
+    @apply w-full;
+  }
+
+  &--loading {
+    @apply relative;
+  }
+}
+
+.btn-spinner {
+  @apply inline-block w-5 h-5 border-2 border-white/30 border-t-white
+         rounded-full animate-spin;
+}

@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.speakers {
+  @apply py-20 bg-white;
+
+  &__container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  &__header {
+    @apply text-center mb-16;
+  }
+
+  &__title {
+    @apply text-3xl sm:text-4xl font-bold text-[var(--text-color)] mb-4;
+  }
+
+  &__subtitle {
+    @apply text-lg text-gray-600;
+  }
+
+  &__grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6;
+  }
+}
+
+.speaker-card {
+  @apply text-center;
+
+  &__avatar {
+    @apply w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden
+           ring-4 ring-blue-50;
+  }
+
+  &__image {
+    @apply w-full h-full object-cover;
+  }
+
+  &__name {
+    @apply text-lg font-semibold text-[var(--text-color)] mb-1;
+  }
+
+  &__position {
+    @apply text-sm text-[var(--primary-color)] font-medium mb-0.5;
+  }
+
+  &__company {
+    @apply text-sm text-gray-400 mb-3;
+  }
+
+  &__bio {
+    @apply text-sm text-gray-500 leading-relaxed;
+  }
+}

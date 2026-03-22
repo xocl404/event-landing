@@ -1,0 +1,43 @@
+<section id="hero" class="hero">
+  <div class="hero__overlay"></div>
+  <div class="hero__container">
+    <div class="hero__badge" appFadeIn>
+      <span class="hero__badge-dot"></span>
+      {{ eventInfo().date }}
+    </div>
+    <h1 class="hero__title" appFadeIn [appFadeInDelay]="100">
+      {{ eventInfo().title }}
+    </h1>
+    <p class="hero__subtitle" appFadeIn [appFadeInDelay]="200">
+      {{ eventInfo().description }}
+    </p>
+    <div class="hero__meta" appFadeIn [appFadeInDelay]="300">
+      <span class="hero__meta-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        {{ eventInfo().address }}
+      </span>
+      <span class="hero__meta-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        {{ eventInfo().date }}
+      </span>
+    </div>
+    <div class="hero__actions" appFadeIn [appFadeInDelay]="400">
+      <app-ui-button variant="primary" size="lg" (btnClick)="scrollToRegistration()">
+        Зарегистрироваться
+      </app-ui-button>
+      <app-ui-button variant="outline" size="lg" (btnClick)="scrollToProgram()">
+        Программа
+      </app-ui-button>
+    </div>
+  </div>
+</section>

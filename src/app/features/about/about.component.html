@@ -1,0 +1,54 @@
+<section id="about" class="about">
+  <div class="about__container">
+    <div class="about__header" appFadeIn>
+      <h2 class="about__title">О мероприятии</h2>
+      <p class="about__subtitle">{{ eventInfo().longDescription }}</p>
+    </div>
+
+    <div class="about__stats" appFadeIn [appFadeInDelay]="200">
+      @for (item of highlights; track item.label) {
+        <div class="about__stat">
+          <span class="about__stat-value">{{ item.value }}</span>
+          <span class="about__stat-label">{{ item.label }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="about__features" appFadeIn [appFadeInDelay]="400">
+      <div class="about__feature">
+        <div class="about__feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3 class="about__feature-title">Экспертные доклады</h3>
+        <p class="about__feature-text">Лучшие спикеры индустрии поделятся своим опытом и знаниями.</p>
+      </div>
+      <div class="about__feature">
+        <div class="about__feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 class="about__feature-title">Нетворкинг</h3>
+        <p class="about__feature-text">Знакомьтесь с единомышленниками и расширяйте профессиональные связи.</p>
+      </div>
+      <div class="about__feature">
+        <div class="about__feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <h3 class="about__feature-title">Практические воркшопы</h3>
+        <p class="about__feature-text">Мастер-классы с реальными кейсами и практическими заданиями.</p>
+      </div>
+    </div>
+  </div>
+</section>

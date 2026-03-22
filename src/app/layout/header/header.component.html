@@ -1,0 +1,29 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="header__container">
+    <a class="header__logo" (click)="navigateTo('hero')">
+      {{ eventTitle().title }}
+    </a>
+
+    <nav class="header__nav" [class.header__nav--open]="mobileMenuOpen()">
+      @for (link of navLinks(); track link.fragment) {
+        <a
+          class="header__link"
+          (click)="navigateTo(link.fragment)"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <button
+      class="header__burger"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-label="Открыть меню"
+    >
+      <span class="header__burger-line" [class.header__burger-line--open]="mobileMenuOpen()"></span>
+      <span class="header__burger-line" [class.header__burger-line--open]="mobileMenuOpen()"></span>
+      <span class="header__burger-line" [class.header__burger-line--open]="mobileMenuOpen()"></span>
+    </button>
+  </div>
+</header>

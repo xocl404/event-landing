@@ -1,0 +1,30 @@
+<section id="speakers" class="speakers">
+  <div class="speakers__container">
+    <div class="speakers__header" appFadeIn>
+      <h2 class="speakers__title">Спикеры</h2>
+      <p class="speakers__subtitle">Эксперты, которые поделятся своим опытом</p>
+    </div>
+
+    <div class="speakers__grid">
+      @for (speaker of speakers(); track speaker.id; let i = $index) {
+        <app-ui-card [hoverable]="true" appFadeIn [appFadeInDelay]="i * 100">
+          <div class="speaker-card">
+            <div class="speaker-card__avatar">
+              <img
+                [ngSrc]="speaker.photoUrl"
+                [alt]="speaker.name"
+                width="120"
+                height="120"
+                class="speaker-card__image"
+              />
+            </div>
+            <h3 class="speaker-card__name">{{ speaker.name }}</h3>
+            <p class="speaker-card__position">{{ speaker.position }}</p>
+            <p class="speaker-card__company">{{ speaker.company }}</p>
+            <p class="speaker-card__bio">{{ speaker.bio }}</p>
+          </div>
+        </app-ui-card>
+      }
+    </div>
+  </div>
+</section>

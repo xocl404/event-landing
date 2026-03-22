@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.hero {
+  @apply relative min-h-screen flex items-center justify-center
+         bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900
+         text-white overflow-hidden;
+
+  &__overlay {
+    @apply absolute inset-0 opacity-10;
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  &__container {
+    @apply relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8
+           text-center py-20;
+  }
+
+  &__badge {
+    @apply inline-flex items-center gap-2
+           bg-white/10 backdrop-blur-sm
+           px-4 py-2 rounded-full
+           text-sm font-medium mb-8;
+  }
+
+  &__badge-dot {
+    @apply w-2 h-2 bg-green-400 rounded-full animate-pulse;
+  }
+
+  &__title {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold
+           leading-tight mb-6;
+  }
+
+  &__subtitle {
+    @apply text-lg sm:text-xl text-blue-100
+           max-w-2xl mx-auto mb-8 leading-relaxed;
+  }
+
+  &__meta {
+    @apply flex flex-col sm:flex-row items-center justify-center
+           gap-4 sm:gap-8 mb-10 text-blue-200;
+  }
+
+  &__meta-item {
+    @apply flex items-center gap-2 text-sm sm:text-base;
+  }
+
+  &__actions {
+    @apply flex flex-col sm:flex-row items-center justify-center gap-4;
+  }
+}
