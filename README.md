@@ -4,10 +4,25 @@
 
 ## Скриншоты
 
-<!-- Добавьте скриншоты после запуска проекта -->
-<!-- ![Hero](screenshots/hero.png) -->
-<!-- ![Speakers](screenshots/speakers.png) -->
-<!-- ![Registration](screenshots/registration.png) -->
+### Главный экран
+![Hero](screenshots/hero.png)
+
+### О мероприятии
+![About](screenshots/about.png)
+
+### Спикеры
+![Speakers](screenshots/speakers.png)
+
+### Программа
+![Program](screenshots/program.png)
+
+### Регистрация
+![Registration](screenshots/registration.png)
+
+### Мобильная версия
+<p align="center">
+  <img src="screenshots/mobile.png" alt="Mobile" width="320" />
+</p>
 
 ## Технический стек
 
