@@ -1,59 +1,130 @@
-# EventLanding
+# Event Landing — Шаблон лендинга мероприятия
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Готовый шаблон одностраничного сайта для мероприятий, конференций и митапов на Angular. Все данные — заглушки, легко заменяемые на реальный контент. Проект создан как демонстрация навыков Senior Angular-разработчика.
 
-## Development server
+## Скриншоты
 
-To start a local development server, run:
+<!-- Добавьте скриншоты после запуска проекта -->
+<!-- ![Hero](screenshots/hero.png) -->
+<!-- ![Speakers](screenshots/speakers.png) -->
+<!-- ![Registration](screenshots/registration.png) -->
+
+## Технический стек
+
+| Технология | Версия / Детали |
+|---|---|
+| Angular | 21 (Standalone, без NgModules) |
+| TypeScript | 5.9+ (strict, noImplicitAny) |
+| Стили | Tailwind CSS 3.4 + SCSS |
+| SSR | Angular SSR + Hydration |
+| Состояние | Angular Signals (signal, computed) |
+| Формы | Typed Reactive Forms + кастомные валидаторы |
+| Change Detection | OnPush во всех компонентах |
+| Control Flow | @if, @for, @switch, @defer |
+
+## Возможности
+
+- **Hero-секция** — полноэкранный баннер с градиентом, датой, адресом и CTA-кнопками
+- **О мероприятии** — описание, статистика в цифрах, три feature-карточки
+- **Спикеры** — сетка карточек с фото, должностью и биографией
+- **Программа** — таймлайн расписания с тегами и спикерами
+- **Регистрация** — форма с валидацией (имя, email, телефон), состояния idle/loading/success/error
+- **Cookie-баннер** — согласие на cookies с сохранением выбора
+- **Политика конфиденциальности** — отдельная страница (lazy-loaded)
+- **Адаптивность** — mobile-first, корректно работает на всех экранах
+- **Анимации** — плавное появление секций при скролле (IntersectionObserver)
+- **SEO** — мета-теги, Open Graph, семантическая разметка
+
+## Структура проекта
+
+```
+src/app/
+├── core/                          # Ядро приложения
+│   ├── types/event.types.ts       # Интерфейсы данных
+│   ├── data/event-data.ts         # Статические данные (заглушки)
+│   ├── services/
+│   │   ├── event-data.service.ts  # Signal-based сервис данных
+│   │   ├── scroll.service.ts      # Плавный скролл
+│   │   ├── cookie.service.ts      # Работа с cookies
+│   │   └── loading.service.ts     # Состояние загрузки HTTP
+│   ├── validators/
+│   │   ├── email.validator.ts     # Кастомный валидатор email
+│   │   └── phone.validator.ts     # Кастомный валидатор телефона
+│   └── interceptors/
+│       ├── loading.interceptor.ts # Перехватчик загрузки
+│       └── error.interceptor.ts   # Перехватчик ошибок HTTP
+├── shared/                        # Переиспользуемые компоненты
+│   ├── components/
+│   │   ├── ui-button/             # Кнопка (primary/secondary/outline)
+│   │   ├── ui-input/              # Инпут с ControlValueAccessor
+│   │   ├── ui-card/               # Карточка с hover-эффектом
+│   │   ├── ui-skeleton/           # Скелетон загрузки
+│   │   └── cookie-banner/         # Баннер согласия на cookies
+│   └── directives/
+│       └── fade-in.directive.ts   # Анимация появления при скролле
+├── features/                      # Секции лендинга
+│   ├── hero/                      # Главный экран
+│   ├── about/                     # О мероприятии
+│   ├── speakers/                  # Спикеры
+│   ├── program/                   # Программа
+│   ├── registration/              # Форма регистрации
+│   └── privacy/                   # Политика конфиденциальности
+└── layout/                        # Каркас страницы
+    ├── header/                    # Шапка с навигацией
+    ├── footer/                    # Подвал
+    └── main-layout/               # Компоновка секций + @defer
+```
+
+## Быстрый старт
 
 ```bash
+# Клонировать репозиторий
+git clone https://github.com/xocl404/event-landing.git
+cd event-landing
+
+# Установить зависимости
+npm install
+
+# Запустить dev-сервер
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Откройте `http://localhost:4200` в браузере.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Сборка для продакшена
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Результат будет в `dist/event-landing/`. Для запуска SSR-сервера:
 
 ```bash
-ng test
+node dist/event-landing/server/server.mjs
 ```
 
-## Running end-to-end tests
+## Как заменить контент
 
-For end-to-end (e2e) testing, run:
+Все данные-заглушки находятся в одном файле — `src/app/core/data/event-data.ts`. Замените значения в константах:
 
-```bash
-ng e2e
+- `EVENT_INFO` — название, дата, адрес, описание, контакты
+- `SPEAKERS` — массив спикеров (имя, должность, компания, фото, био)
+- `PROGRAM` — расписание (время, название, спикер, описание, теги)
+- `NAV_LINKS` — пункты навигации
+- `SOCIAL_LINKS` — ссылки на соцсети
+
+Цветовая схема настраивается через CSS-переменные в `src/styles.scss`:
+
+```scss
+:root {
+  --primary-color: #3B82F6;
+  --secondary-color: #1E40AF;
+  --accent-color: #10B981;
+  --text-color: #1F2937;
+  --bg-color: #FFFFFF;
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Лицензия
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT
